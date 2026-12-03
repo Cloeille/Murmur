@@ -136,7 +136,12 @@ export const SETTINGS: AppSettings = {
   mute_while_recording: false,
   onboarding_completed: !showOnboarding,
   overlay_position: "bottom",
-  overlay_style: params.get("overlay") === "none" ? "none" : "minimal",
+  overlay_style:
+    params.get("overlay") === "none"
+      ? "none"
+      : params.get("overlay") === "wide"
+        ? "wide"
+        : "minimal",
   paste_delay_after_ms: 0,
   paste_delay_ms: 60,
   paste_method: "ctrl_v",

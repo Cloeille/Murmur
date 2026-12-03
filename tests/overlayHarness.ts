@@ -8,6 +8,8 @@ export const ORB_WINDOW = { width: 66, height: 66 };
 /** The dictation window while the overlay shows the words. */
 export const LIVE_TEXT_WINDOW = { width: 472, height: 66 };
 export const MEETING_WINDOW = { width: 140, height: 66 };
+/** The Murmur Wide dictation window: the 381 x 72 pill plus CARD_MARGIN. */
+export const WIDE_WINDOW = { width: 413, height: 104 };
 export const ERROR_WINDOW = { width: 336, height: 116 };
 
 /** Opens the overlay page, or the call prompt's with `fixture`, with
@@ -24,6 +26,7 @@ export async function openOverlay(
     holdMeetingCopy = false,
     meetingNotice = null,
     holdPageEpoch = false,
+    overlayStyle,
   }: {
     holdSettings?: boolean;
     copyError?: string;
@@ -33,6 +36,8 @@ export async function openOverlay(
     holdMeetingCopy?: boolean;
     meetingNotice?: MeetingNoticeLabels | null;
     holdPageEpoch?: boolean;
+    /** The `overlay_style` that `get_app_settings` answers. */
+    overlayStyle?: string;
   } = {},
 ) {
   const options = {
@@ -42,6 +47,7 @@ export async function openOverlay(
     holdMeetingCopy,
     meetingNotice,
     holdPageEpoch,
+    overlayStyle,
   };
   await page.addInitScript((configuration) => {
     const {
@@ -51,7 +57,12 @@ export async function openOverlay(
       holdMeetingCopy,
       meetingNotice,
       holdPageEpoch,
+      overlayStyle,
     } = configuration;
+    // What Tauri's OS plugin injects; the Wide pill's i18n reads it.
+    Object.assign(window, {
+      __TAURI_OS_PLUGIN_INTERNALS__: { platform: "macos" },
+    });
     const callbacks = new Map<number, (event: unknown) => unknown>();
     const listeners = new Map<number, string>();
     const pendingSettings: Array<(settings: unknown) => void> = [];
@@ -59,6 +70,7 @@ export async function openOverlay(
     const copyFits: Array<{ width: number; height: number }> = [];
     const callAnswers: string[] = [];
     let restoreCalls = 0;
+    let microphoneSettingsCalls = 0;
     const meetingNoticeCalls: string[] = [];
     const pendingMeetingCopies: Array<() => void> = [];
     const pageRequests: string[] = [];
@@ -79,6 +91,7 @@ export async function openOverlay(
       copyFits: () => copyFits,
       callAnswers: () => callAnswers,
       restoreCalls: () => restoreCalls,
+      microphoneSettingsCalls: () => microphoneSettingsCalls,
       meetingNoticeCalls: () => meetingNoticeCalls,
       releaseMeetingCopy: () =>
         pendingMeetingCopies.splice(0).forEach((resolve) => resolve()),
@@ -133,7 +146,10 @@ export async function openOverlay(
           return Promise.resolve();
         }
         if (command === "get_app_settings") {
-          if (!hold) return Promise.resolve({});
+          const answer = overlayStyle
+            ? { overlay_style: overlayStyle, app_language: "en" }
+            : {};
+          if (!hold) return Promise.resolve(answer);
           return new Promise((resolve) => pendingSettings.push(resolve));
         }
         if (command === "copy_notice_again") {
@@ -163,6 +179,10 @@ export async function openOverlay(
         }
         if (command === "answer_call_prompt") {
           callAnswers.push(args?.answer ?? "");
+          return Promise.resolve(null);
+        }
+        if (command === "open_microphone_settings") {
+          microphoneSettingsCalls += 1;
           return Promise.resolve(null);
         }
         if (command === "restore_cancelled_dictation") {
