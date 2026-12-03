@@ -1978,7 +1978,7 @@ set_aside_bytes: number }
 export type MeetingsUpdated = { id: number }
 export type OpenTarget = { meeting: number } | "meetings"
 export type OverlayPosition = "top" | "bottom"
-export type OverlayStyle = "none" | "minimal"
+export type OverlayStyle = "none" | "minimal" | "wide"
 export type PaginatedHistory = { entries: HistoryEntry[]; has_more: boolean }
 export type PasteMethod = "ctrl_v" | "direct" | "none"
 /**

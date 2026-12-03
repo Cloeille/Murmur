@@ -891,3 +891,17 @@ fn the_text_of_a_dictation_shows_only_once_it_is_turned_on() {
     stored["dictation_live_text"] = serde_json::json!(true);
     assert!(parse_stored_settings(&stored).0.dictation_live_text);
 }
+
+#[test]
+fn the_wide_overlay_style_round_trips_as_wide() {
+    let json = serde_json::to_string(&OverlayStyle::Wide).unwrap();
+    assert_eq!(json, "\"wide\"");
+    assert_eq!(
+        serde_json::from_str::<OverlayStyle>("\"wide\"").unwrap(),
+        OverlayStyle::Wide
+    );
+    for style in [OverlayStyle::None, OverlayStyle::Minimal] {
+        let json = serde_json::to_string(&style).unwrap();
+        assert_eq!(serde_json::from_str::<OverlayStyle>(&json).unwrap(), style);
+    }
+}

@@ -523,6 +523,7 @@ pub fn change_overlay_style_setting(app: AppHandle, style: String) -> Result<(),
     let parsed = match style.as_str() {
         "none" => OverlayStyle::None,
         "minimal" => OverlayStyle::Minimal,
+        "wide" => OverlayStyle::Wide,
         _ => return Err(format!("Invalid overlay style: {style}")),
     };
     settings::update_settings(&app, |value| value.overlay_style = parsed);

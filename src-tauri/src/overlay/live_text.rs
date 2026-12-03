@@ -6,21 +6,25 @@ use crate::codex_stream::Listener;
 use crate::engine::Engine;
 use crate::settings::AppSettings;
 
-/// Whether a dictation shows its words: the setting is on, there is an
-/// overlay to show them in, and ChatGPT is the engine the user chose. With
+/// Whether a dictation shows its words: the setting is on, the overlay is
+/// the Minimal one (Murmur Wide draws a spectrum where the words would go),
+/// and ChatGPT is the engine the user chose. With
 /// the local engine the setting's switch reads off, so a dictation that
 /// falls back to ChatGPT shows no words either.
 pub(super) fn shown(settings: &AppSettings) -> bool {
     settings.dictation_live_text
-        && settings.overlay_style != OverlayStyle::None
+        && settings.overlay_style == OverlayStyle::Minimal
         && settings.transcription_engine == Engine::Cloud
 }
 
-/// The window of both dictation states. With the words it has the width of
+/// The window of both dictation states. Murmur Wide has the size of its pill
+/// from the start. With the words it has the width of
 /// the widest capsule from the start; the orb sits in its middle, where the
 /// window of the orb alone has it, and the window ignores the mouse.
 pub(super) fn dictation_window_size(settings: &AppSettings) -> (f64, f64) {
-    if shown(settings) {
+    if settings.overlay_style == OverlayStyle::Wide {
+        (WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT)
+    } else if shown(settings) {
         (LIVE_TEXT_OVERLAY_WIDTH, ORB_OVERLAY_SIZE)
     } else {
         (ORB_OVERLAY_SIZE, ORB_OVERLAY_SIZE)

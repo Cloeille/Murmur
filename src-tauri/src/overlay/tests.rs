@@ -340,7 +340,11 @@ fn the_dictation_window_is_wide_only_when_the_words_show_in_it() {
         orb
     );
     use crate::engine::Engine::{Cloud, Local};
-    let (off, minimal) = (OverlayStyle::None, OverlayStyle::Minimal);
+    let (off, minimal, wide) = (
+        OverlayStyle::None,
+        OverlayStyle::Minimal,
+        OverlayStyle::Wide,
+    );
     // (the setting, the overlay style, the engine chosen, whether the
     // words show, the window)
     let rows = [
@@ -352,6 +356,11 @@ fn the_dictation_window_is_wide_only_when_the_words_show_in_it() {
         (true, off, Local, false, orb),
         (true, minimal, Local, false, orb),
         (true, minimal, Cloud, true, (472.0, 66.0)),
+        // Murmur Wide has a window of its own and never shows words.
+        (false, wide, Cloud, false, (413.0, 104.0)),
+        (false, wide, Local, false, (413.0, 104.0)),
+        (true, wide, Cloud, false, (413.0, 104.0)),
+        (true, wide, Local, false, (413.0, 104.0)),
     ];
     for (live_text, style, engine, words, window) in rows {
         let settings = settings_with(live_text, style, engine);

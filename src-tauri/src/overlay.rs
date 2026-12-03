@@ -69,6 +69,11 @@ tauri_panel! {
 const CARD_MARGIN: f64 = 16.0;
 // Dictation: the 34-point orb. Its size never changes.
 const ORB_OVERLAY_SIZE: f64 = 34.0 + 2.0 * CARD_MARGIN;
+// Dictation in the Murmur Wide style: the 381 x 72 pill of the Encre v2
+// design (orb, 30-bar spectrum, timer). Its size never changes either, and it
+// never shows the words: the spectrum takes their place.
+const WIDE_OVERLAY_WIDTH: f64 = 381.0 + 2.0 * CARD_MARGIN;
+const WIDE_OVERLAY_HEIGHT: f64 = 72.0 + 2.0 * CARD_MARGIN;
 // Dictation that shows its words (`dictation_live_text`): the orb, then one
 // line of text, in a capsule at most 440 wide. The window is this wide for
 // both states of the dictation, so it never resizes while the user speaks.
