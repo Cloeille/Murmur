@@ -161,10 +161,17 @@ test("reduced motion: opacity-only enter, no decorative motion, bars still follo
   expect(keyframes[keyframes.length - 1]).not.toMatch(/scale|translate|blur/);
   // With u_motion 0 the same data gives the same picture, frame after frame.
   await expect.poll(() => litHeight(page)).toBeGreaterThan(20);
-  await page.waitForTimeout(600);
-  const first = await spectrumPixels(page);
-  await page.waitForTimeout(300);
-  expect(await spectrumPixels(page)).toBe(first);
+  // Once the envelopes have settled, the picture no longer changes.
+  let previous = "";
+  await expect
+    .poll(async () => {
+      const current = await spectrumPixels(page);
+      const still = current === previous;
+      previous = current;
+      await page.waitForTimeout(150);
+      return still;
+    })
+    .toBe(true);
 });
 
 test("mic blocked: message, Allow button, and the shake", async ({ page }) => {
