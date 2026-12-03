@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Overlay",
-          "description": "Wähle das Aufnahme-Overlay: „Keine“ blendet es aus, „Minimal“ zeigt ein kompaktes Element.",
+          "description": "Wähle das Aufnahme-Overlay: „Keine“ blendet es aus, „Minimal“ zeigt ein kompaktes Element, „Murmur Wide“ zeigt ein breites Element mit Live-Spektrum und Zeitanzeige.",
           "options": {
             "none": "Keine",
-            "minimal": "Minimal"
+            "minimal": "Minimal",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Modell wird geladen… {{percent}} %",
     "preparing": "Modell wird vorbereitet…"
+  },
+  "overlayWide": {
+    "listening": "Murmur hört zu",
+    "transcribing": "Transkription…",
+    "micBlocked": "Mikrofon blockiert",
+    "micBlockedHint": "Murmur hat keinen Zugriff auf das Mikrofon",
+    "allow": "Erlauben",
+    "allowLabel": "Mikrofonzugriff erlauben"
   },
   "search": {
     "placeholder": {

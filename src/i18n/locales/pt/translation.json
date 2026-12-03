@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Sobreposição",
-          "description": "Escolha a sobreposição de gravação: 'Nenhum' a oculta, 'Minimalista' mostra um indicador compacto.",
+          "description": "Escolha a sobreposição de gravação: 'Nenhum' a oculta, 'Minimalista' mostra um indicador compacto, 'Murmur Wide' mostra um indicador largo com espectro ao vivo e cronómetro.",
           "options": {
             "none": "Nenhum",
-            "minimal": "Minimalista"
+            "minimal": "Minimalista",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Baixando o modelo… {{percent}}%",
     "preparing": "Preparando o modelo…"
+  },
+  "overlayWide": {
+    "listening": "O Murmur está a ouvir",
+    "transcribing": "A transcrever…",
+    "micBlocked": "Microfone bloqueado",
+    "micBlockedHint": "O Murmur não tem acesso ao microfone",
+    "allow": "Permitir",
+    "allowLabel": "Permitir o acesso ao microfone"
   },
   "search": {
     "placeholder": {

@@ -24,6 +24,10 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
         value: "minimal",
         label: t("settings.advanced.overlay.style.options.minimal"),
       },
+      {
+        value: "wide",
+        label: t("settings.advanced.overlay.style.options.wide"),
+      },
     ];
 
     const positionOptions = [
@@ -37,9 +41,9 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
       },
     ];
 
-    const selectedStyle = (
-      getSetting("overlay_style") === "none" ? "none" : "minimal"
-    ) as OverlayStyle;
+    const style = getSetting("overlay_style");
+    const selectedStyle: OverlayStyle =
+      style === "none" || style === "wide" ? style : "minimal";
     // Only "top" and "bottom" are selectable; anything else (empty, or a legacy
     // "none" from before the position was retired) falls back to "bottom".
     const selectedPosition: OverlayPosition =
@@ -78,7 +82,10 @@ export const ShowOverlay: React.FC<ShowOverlayProps> = React.memo(
                 disabled={isUpdating("overlay_position")}
               />
             </SettingContainer>
-            <DictationLiveText grouped={grouped} />
+            {/* Murmur Wide draws a spectrum where the words would go. */}
+            {selectedStyle !== "wide" && (
+              <DictationLiveText grouped={grouped} />
+            )}
           </>
         )}
       </>

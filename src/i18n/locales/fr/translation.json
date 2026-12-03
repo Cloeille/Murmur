@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Overlay",
-          "description": "Choisissez l'overlay d'enregistrement : « Aucun » le masque, « Minimal » affiche une pilule compacte.",
+          "description": "Choisissez l'overlay d'enregistrement : « Aucun » le masque, « Minimal » affiche une pilule compacte, « Murmur Wide » affiche une pilule large avec un spectre en direct et un chronomètre.",
           "options": {
             "none": "Aucune",
-            "minimal": "Minimal"
+            "minimal": "Minimal",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Téléchargement du modèle… {{percent}} %",
     "preparing": "Préparation du modèle…"
+  },
+  "overlayWide": {
+    "listening": "Murmur écoute",
+    "transcribing": "Transcription…",
+    "micBlocked": "Micro bloqué",
+    "micBlockedHint": "Murmur n'a pas accès au micro",
+    "allow": "Autoriser",
+    "allowLabel": "Autoriser l'accès au micro"
   },
   "search": {
     "placeholder": {

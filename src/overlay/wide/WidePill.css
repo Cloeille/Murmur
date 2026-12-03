@@ -1,0 +1,191 @@
+/* Murmur Wide: frame "2. Encre v2" of the Murmur Listening design. Tokens
+   are the design's variables. The pill is 381 x 72; its window is that plus
+   16 px on every side (WIDE_OVERLAY_* in overlay.rs). */
+.wide-stage {
+  --murmur-ink: #03201d;
+  --murmur-ink-glass: #03201df0;
+  --murmur-neon: #6bff86;
+  --murmur-neon-hover: #96ffa8;
+  --murmur-mist: #f1f5f2;
+  --murmur-neon-line: #6bff8638;
+  --murmur-neon-soft: #6bff861a;
+  --murmur-white-hairline: #ffffff14;
+  --murmur-font-body: "DM Sans", system-ui, sans-serif;
+  --murmur-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --murmur-duration-fast: 250ms;
+  --murmur-duration-quick: 150ms;
+  --murmur-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--murmur-font-body);
+}
+
+.wide-pill {
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 381px;
+  height: 72px;
+  padding: 10px 22px 10px 10px;
+  border-radius: 999px;
+  background-color: var(--murmur-ink-glass);
+  box-shadow: inset 0 1px 0 var(--murmur-white-hairline);
+  outline: 1px solid var(--murmur-neon-line);
+  outline-offset: -0.5px;
+  /* The design drops 0 14px 20px; that reaches 34 px below the pill and the
+     window has 16, so the same shadow is drawn tighter to fit. */
+  filter: drop-shadow(0 4px 8px #00000080);
+  backdrop-filter: blur(12px);
+  animation: wide-in var(--murmur-duration-fast) var(--murmur-ease) both;
+}
+.wide-pill.leaving {
+  animation: wide-out var(--murmur-duration-quick) var(--murmur-ease) both;
+}
+@keyframes wide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    filter: drop-shadow(0 4px 8px #00000080) blur(2px);
+  }
+}
+@keyframes wide-out {
+  to {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+}
+
+.wide-orb {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  box-shadow: 0 0 22px #6bff8666;
+  color: var(--murmur-ink);
+}
+.wide-orb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 52px;
+  height: 52px;
+}
+/* No WebGL: the disc is drawn in CSS from the orb's own colours. */
+.wide-orb:has(.wide-orb-canvas.fallback) {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #96ffa8,
+    var(--murmur-neon) 55%,
+    #196335
+  );
+}
+.wide-orb-canvas.fallback {
+  display: none;
+}
+.wide-mic {
+  position: relative;
+}
+
+.wide-spectrum {
+  flex: none;
+  width: 220px;
+  height: 52px;
+}
+
+.wide-timer {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--murmur-neon-soft);
+  color: var(--murmur-neon);
+  font-family: var(--murmur-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: normal;
+  white-space: nowrap;
+  min-width: 45px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Mic blocked: no red. The orb is inverted (mist on ink) and the message
+   carries the state with the icon. */
+.wide-orb.blocked {
+  background-color: var(--murmur-mist);
+  box-shadow: 0 0 22px #f1f5f240;
+  outline: 1px solid #03201d1f;
+  outline-offset: -0.5px;
+}
+.wide-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid var(--murmur-mist);
+  opacity: 0;
+  pointer-events: none;
+}
+.wide-message {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wide-title {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wide-hint {
+  color: #ffffffb3;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.wide-allow {
+  flex: none;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--murmur-neon);
+  color: var(--murmur-ink);
+  font: 600 12px / normal var(--murmur-font-body);
+  cursor: pointer;
+  transition: background-color var(--murmur-duration-quick) ease;
+}
+.wide-allow:hover {
+  background-color: var(--murmur-neon-hover);
+}
+.wide-allow:focus-visible {
+  outline: 2px solid var(--murmur-mist);
+  outline-offset: 2px;
+}
+
+.wide-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: opacity-only enter and exit. The bars still follow the
+   voice (u_motion = 0 keeps that); the shake and ring are off in WidePill. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes wide-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes wide-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

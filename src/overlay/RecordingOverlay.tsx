@@ -3,6 +3,8 @@ import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
 import { CopyIcon } from "@phosphor-icons/react/dist/csr/Copy";
 import { emitTo, listen, type UnlistenFn } from "@tauri-apps/api/event";
 import React, {
+  lazy,
+  Suspense,
   useEffect,
   useId,
   useLayoutEffect,
@@ -10,7 +12,7 @@ import React, {
   useState,
 } from "react";
 import "./RecordingOverlay.css";
-import { commands } from "@/bindings";
+import { commands, type OverlayStyle } from "@/bindings";
 import {
   CAP_WARNING_MS,
   formatDuration,
@@ -27,13 +29,22 @@ import {
   voiceLevel,
 } from "./waveform";
 
+// The Murmur Wide pill (and its i18n and fonts) loads only when the overlay
+// style asks for it, so the other styles load exactly what they did.
+const WideDictation = lazy(async () => {
+  // The page has no text of its own until its language is loaded.
+  const { i18nReady } = await import("@/i18n");
+  await i18nReady.catch(() => undefined);
+  return import("./wide/WideDictation");
+});
+
 // `text` is what ChatGPT heard of the dictation so far, when the overlay
 // shows it (the `dictation_live_text` setting): it lives and ends with the
 // dictation's own states.
 type View =
   | { kind: "hidden" }
-  | { kind: "recording"; live: boolean; text: string }
-  | { kind: "transcribing"; text: string }
+  | { kind: "recording"; live: boolean; text: string; leaving?: boolean }
+  | { kind: "transcribing"; text: string; leaving?: boolean }
   | { kind: "error"; message: string }
   | { kind: "copy"; labels: CopyLabels; copied: boolean }
   | { kind: "warning"; message: string }
@@ -144,7 +155,14 @@ const RecordingOverlay: React.FC = () => {
   const [view, setView] = useState<View>({ kind: "hidden" });
   const [position, setPosition] = useState<"top" | "bottom">("bottom");
   const reducedMotion = useReducedMotion();
+  const [style, setStyle] = useState<OverlayStyle>("minimal");
   const levelsRef = useRef<number[]>([]);
+  const viewRef = useRef(view);
+  const styleRef = useRef(style);
+  useEffect(() => {
+    viewRef.current = view;
+    styleRef.current = style;
+  });
   const ringRef = useRef<SVGPathElement>(null);
   const pillRef = useRef<HTMLElement | null>(null);
   const setPill = (pill: HTMLElement | null) => {
@@ -165,6 +183,7 @@ const RecordingOverlay: React.FC = () => {
       }
     };
 
+    let leaveTimer = 0;
     const refreshPosition = () => {
       void commands
         .getAppSettings()
@@ -173,12 +192,19 @@ const RecordingOverlay: React.FC = () => {
             setPosition(
               settings.data.overlay_position === "top" ? "top" : "bottom",
             );
+            setStyle(
+              settings.data.overlay_style === "wide" ? "wide" : "minimal",
+            );
           }
         })
         .catch(() => undefined);
     };
 
+    // The style is read at mount too, so the first dictation already draws it.
+    refreshPosition();
+
     void listen<string>("show-overlay", (event) => {
+      window.clearTimeout(leaveTimer);
       levelsRef.current = [];
       // Applied before any await: an error or hide that arrives while the
       // settings load must not be overwritten by this older show.
@@ -268,6 +294,19 @@ const RecordingOverlay: React.FC = () => {
     }).then(storeUnlistener, () => undefined);
 
     const hideListener = listen("hide-overlay", () => {
+      const shown = viewRef.current;
+      // The Wide pill leaves in 150 ms (its render loop stops at once); every
+      // other pill hides as it always did.
+      if (
+        styleRef.current === "wide" &&
+        (shown.kind === "recording" || shown.kind === "transcribing")
+      ) {
+        setView({ ...shown, leaving: true });
+        window.clearTimeout(leaveTimer);
+        leaveTimer = window.setTimeout(() => setView({ kind: "hidden" }), 150);
+        return;
+      }
+      window.clearTimeout(leaveTimer);
       setView({ kind: "hidden" });
     }).then(storeUnlistener);
 
@@ -308,11 +347,16 @@ const RecordingOverlay: React.FC = () => {
 
     return () => {
       isUnmounted = true;
+      window.clearTimeout(leaveTimer);
       unlisteners.forEach((unlisten) => unlisten());
     };
   }, []);
 
-  const animating = view.kind === "recording" && view.live && !reducedMotion;
+  const wide =
+    style === "wide" &&
+    (view.kind === "recording" || view.kind === "transcribing");
+  const animating =
+    view.kind === "recording" && view.live && !reducedMotion && !wide;
 
   // Levels arrive at ~30 Hz; easing them every animation frame outside React
   // keeps the outline smooth without re-rendering.
@@ -601,6 +645,21 @@ const RecordingOverlay: React.FC = () => {
           </span>
         </div>
       </div>
+    );
+  }
+
+  if (wide) {
+    return (
+      <Suspense fallback={null}>
+        <WideDictation
+          position={position}
+          transcribing={view.kind === "transcribing"}
+          live={view.kind === "recording" ? view.live : true}
+          leaving={view.leaving === true}
+          levelsRef={levelsRef}
+          reducedMotion={reducedMotion}
+        />
+      </Suspense>
     );
   }
 
