@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Overlay",
-          "description": "Scegli l'overlay di registrazione: 'Nessuno' lo nasconde, 'Minimo' mostra una barra compatta.",
+          "description": "Scegli l'overlay di registrazione: 'Nessuno' lo nasconde, 'Minimo' mostra una barra compatta, 'Murmur Wide' mostra una barra larga con uno spettro dal vivo e un timer.",
           "options": {
             "none": "Nessuno",
-            "minimal": "Minimo"
+            "minimal": "Minimo",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Download del modello… {{percent}}%",
     "preparing": "Preparazione del modello…"
+  },
+  "overlayWide": {
+    "listening": "Murmur ascolta",
+    "transcribing": "Trascrizione…",
+    "micBlocked": "Microfono bloccato",
+    "micBlockedHint": "Murmur non ha accesso al microfono",
+    "allow": "Consenti",
+    "allowLabel": "Consenti l'accesso al microfono"
   },
   "search": {
     "placeholder": {

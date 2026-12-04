@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Superposición",
-          "description": "Elige la superposición de grabación: Ninguna la oculta, Minimalista muestra una píldora compacta.",
+          "description": "Elige la superposición de grabación: Ninguna la oculta, Minimalista muestra una píldora compacta, Murmur Wide muestra una píldora ancha con un espectro en vivo y un cronómetro.",
           "options": {
             "none": "Ninguna",
-            "minimal": "Minimalista"
+            "minimal": "Minimalista",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Descargando el modelo… {{percent}} %",
     "preparing": "Preparando el modelo…"
+  },
+  "overlayWide": {
+    "listening": "Murmur está escuchando",
+    "transcribing": "Transcribiendo…",
+    "micBlocked": "Micrófono bloqueado",
+    "micBlockedHint": "Murmur no tiene acceso al micrófono",
+    "allow": "Permitir",
+    "allowLabel": "Permitir el acceso al micrófono"
   },
   "search": {
     "placeholder": {

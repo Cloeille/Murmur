@@ -334,10 +334,11 @@
       "overlay": {
         "style": {
           "title": "Overlay",
-          "description": "Choose the recording overlay: None hides it, Minimal shows a compact pill.",
+          "description": "Choose the recording overlay: None hides it, Minimal shows a compact pill, Murmur Wide shows a wide pill with a live spectrum and a timer.",
           "options": {
             "none": "None",
-            "minimal": "Minimal"
+            "minimal": "Minimal",
+            "wide": "Murmur Wide"
           }
         },
         "position": {
@@ -1076,6 +1077,14 @@
   "localModelPill": {
     "downloading": "Downloading the model… {{percent}}%",
     "preparing": "Preparing the model…"
+  },
+  "overlayWide": {
+    "listening": "Murmur is listening",
+    "transcribing": "Transcribing…",
+    "micBlocked": "Microphone blocked",
+    "micBlockedHint": "Murmur can't access the microphone",
+    "allow": "Allow",
+    "allowLabel": "Allow microphone access"
   },
   "search": {
     "placeholder": {

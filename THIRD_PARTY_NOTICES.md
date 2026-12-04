@@ -126,3 +126,13 @@ Apache License 2.0; copyright (c) 2017 Alexey Galakhov and (c) 2016 Jason
 Housley), and async-tungstenite 0.32.1,
 <https://github.com/sdroege/async-tungstenite> (MIT; copyright (c) 2017 Daniel
 Abramov, (c) 2017 Alexey Galakhov and (c) 2019 Sebastian Dröge).
+
+## Fonts of the Murmur Wide overlay
+
+Bundled in the app, from the `@fontsource` 5.3.0 packages, under the SIL Open
+Font License 1.1 (<https://openfontlicense.org>); the licence texts sit next to
+the files in `src/assets/fonts/`.
+
+- DM Sans 400 and 600 (latin and latin-ext), copyright 2014 The DM Sans
+  Project Authors, <https://github.com/googlefonts/dm-fonts>.
+- IBM Plex Mono 600 (latin), copyright 2017 IBM Corp.

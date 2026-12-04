@@ -390,7 +390,7 @@ impl ShortcutAction for TranscribeAction {
 
         let overlay_started = Instant::now();
         match settings.overlay_style {
-            OverlayStyle::Minimal => show_recording_overlay(app),
+            OverlayStyle::Minimal | OverlayStyle::Wide => show_recording_overlay(app),
             OverlayStyle::None => {}
         }
         // Everything above runs before capture can begin, so each span here is

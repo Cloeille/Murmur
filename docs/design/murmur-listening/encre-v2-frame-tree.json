@@ -1,0 +1,416 @@
+OK
+
+Global variables (e.g. root) carry over to subsequent calls!
+
+## Print output
+{
+ "type": "frame",
+ "id": "Y661m",
+ "x": 560,
+ "y": 1000,
+ "name": "2. Encre v2",
+ "clip": true,
+ "layout": "vertical",
+ "gap": 48,
+ "padding": 48,
+ "children": [
+  {
+   "type": "frame",
+   "id": "pQibR",
+   "name": "Row Live",
+   "gap": 48,
+   "alignItems": "center",
+   "children": [
+    {
+     "type": "frame",
+     "id": "lz508",
+     "name": "Encre v2 / Listening Pill",
+     "reusable": true,
+     "fill": "$murmur-ink-glass",
+     "cornerRadius": 999,
+     "stroke": "$murmur-neon-line",
+     "strokeWidth": 1,
+     "effect": [
+      {
+       "type": "background_blur",
+       "radius": 24
+      },
+      {
+       "type": "shadow",
+       "shadowType": "outer",
+       "color": "#00000080",
+       "offset": {
+        "x": 0,
+        "y": 14
+       },
+       "blur": 40
+      },
+      {
+       "type": "shadow",
+       "shadowType": "inner",
+       "color": "$murmur-white-hairline",
+       "offset": {
+        "x": 0,
+        "y": 1
+       }
+      }
+     ],
+     "gap": 16,
+     "padding": [
+      10,
+      22,
+      10,
+      10
+     ],
+     "alignItems": "center",
+     "children": [
+      {
+       "type": "frame",
+       "id": "Ug2ag",
+       "name": "Mic Orb",
+       "width": 52,
+       "height": 52,
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-orb.glsl",
+        "uniforms": {
+         "u_level": 0.7,
+         "u_voice": 1,
+         "u_mode": 0,
+         "u_motion": 1,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_deep": "$murmur-mid"
+        }
+       },
+       "cornerRadius": 999,
+       "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "color": "#6BFF8666",
+        "blur": 22
+       },
+       "justifyContent": "center",
+       "alignItems": "center",
+       "children": [
+        {
+         "type": "icon",
+         "id": "Uw3Gh",
+         "name": "Mic",
+         "width": 22,
+         "height": 22,
+         "icon": "mic",
+         "library": "lucide",
+         "fill": "$murmur-ink"
+        }
+       ]
+      },
+      {
+       "type": "rectangle",
+       "id": "qrf4e",
+       "name": "Live Spectrum",
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-spectrum.glsl",
+        "uniforms": {
+         "u_level": 0.7,
+         "u_low": 0.8,
+         "u_mid": 0.6,
+         "u_high": 0.35,
+         "u_voice": 1,
+         "u_mode": 0,
+         "u_motion": 1,
+         "u_bars": 30,
+         "u_barWidth": 3,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_pad": 10
+        }
+       },
+       "width": 220,
+       "height": 52
+      },
+      {
+       "type": "frame",
+       "id": "Z1aod",
+       "name": "Timer",
+       "fill": "$murmur-neon-soft",
+       "cornerRadius": 6,
+       "padding": [
+        4,
+        8
+       ],
+       "children": [
+        {
+         "type": "text",
+         "id": "yyg3l",
+         "name": "Time",
+         "fill": "$murmur-neon",
+         "content": "0:07",
+         "fontFamily": "$murmur-font-mono",
+         "fontSize": 12,
+         "fontWeight": "600"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jsfgY",
+     "type": "ref",
+     "ref": "lz508",
+     "name": "State / Silence",
+     "descendants": {
+      "Ug2ag": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-orb.glsl",
+        "uniforms": {
+         "u_level": 0,
+         "u_voice": 0,
+         "u_mode": 0,
+         "u_motion": 1,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_deep": "$murmur-mid"
+        }
+       }
+      },
+      "qrf4e": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-spectrum.glsl",
+        "uniforms": {
+         "u_level": 0,
+         "u_low": 0.8,
+         "u_mid": 0.6,
+         "u_high": 0.35,
+         "u_voice": 0,
+         "u_mode": 0,
+         "u_motion": 1,
+         "u_bars": 30,
+         "u_barWidth": 3,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_pad": 10
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "id": "jx3NA",
+   "name": "Row Process",
+   "gap": 48,
+   "alignItems": "center",
+   "children": [
+    {
+     "id": "aYwFi",
+     "type": "ref",
+     "ref": "lz508",
+     "name": "State / Transcribing",
+     "descendants": {
+      "Ug2ag": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-orb.glsl",
+        "uniforms": {
+         "u_level": 0,
+         "u_voice": 0,
+         "u_mode": 1,
+         "u_motion": 1,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_deep": "$murmur-mid"
+        }
+       }
+      },
+      "qrf4e": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-spectrum.glsl",
+        "uniforms": {
+         "u_level": 0,
+         "u_low": 0.8,
+         "u_mid": 0.6,
+         "u_high": 0.35,
+         "u_voice": 0,
+         "u_mode": 1,
+         "u_motion": 1,
+         "u_bars": 30,
+         "u_barWidth": 3,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_pad": 10
+        }
+       }
+      }
+     }
+    },
+    {
+     "id": "utmJ7",
+     "type": "ref",
+     "ref": "lz508",
+     "name": "State / Reduced motion",
+     "descendants": {
+      "Ug2ag": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-orb.glsl",
+        "uniforms": {
+         "u_level": 0.7,
+         "u_voice": 1,
+         "u_mode": 0,
+         "u_motion": 0,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_deep": "$murmur-mid"
+        }
+       }
+      },
+      "qrf4e": {
+       "fill": {
+        "type": "shader",
+        "enabled": true,
+        "url": "encre-v2-spectrum.glsl",
+        "uniforms": {
+         "u_level": 0.7,
+         "u_low": 0.8,
+         "u_mid": 0.6,
+         "u_high": 0.35,
+         "u_voice": 1,
+         "u_mode": 0,
+         "u_motion": 0,
+         "u_bars": 30,
+         "u_barWidth": 3,
+         "u_neon": "$murmur-neon",
+         "u_core": "$murmur-mist",
+         "u_pad": 10
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "id": "iW0RR",
+   "name": "Row Edge",
+   "gap": 48,
+   "alignItems": "center",
+   "children": [
+    {
+     "id": "R4Tw3",
+     "type": "ref",
+     "ref": "lz508",
+     "name": "State / Mic blocked",
+     "stroke": "$murmur-neon-line",
+     "descendants": {
+      "Ug2ag": {
+       "fill": "$murmur-mist",
+       "effect": [
+        {
+         "type": "shadow",
+         "shadowType": "outer",
+         "color": "#F1F5F240",
+         "blur": 22
+        },
+        {
+         "type": "shader",
+         "url": "encre-v2-wakeup.glsl",
+         "uniforms": {
+          "u_obj": "pencil:object",
+          "u_amp": 6,
+          "u_period": 2.4,
+          "u_motion": 1,
+          "u_ring": "$murmur-mist"
+         }
+        }
+       ],
+       "stroke": "#03201D1F",
+       "strokeWidth": 1
+      },
+      "Uw3Gh": {
+       "icon": "mic-off",
+       "fill": "$murmur-ink"
+      },
+      "qrf4e": {
+       "type": "frame",
+       "id": "vyMlj",
+       "name": "Error Message",
+       "width": 200,
+       "layout": "vertical",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "id": "IcPmN",
+         "name": "Error Title",
+         "fill": "#FFFFFF",
+         "content": "Micro bloqué",
+         "fontFamily": "$murmur-font-body",
+         "fontSize": 13,
+         "fontWeight": "600"
+        },
+        {
+         "type": "text",
+         "id": "KzJXk",
+         "name": "Error Hint",
+         "fill": "#FFFFFFB3",
+         "content": "Murmur n'a pas accès au micro",
+         "fontFamily": "$murmur-font-body",
+         "fontSize": 11,
+         "fontWeight": "normal"
+        }
+       ]
+      },
+      "Z1aod": {
+       "type": "frame",
+       "id": "x7yoi",
+       "name": "Retry",
+       "fill": "$murmur-neon",
+       "cornerRadius": 999,
+       "padding": [
+        5,
+        12
+       ],
+       "children": [
+        {
+         "type": "text",
+         "id": "k29v4I",
+         "name": "Retry Label",
+         "fill": "$murmur-ink",
+         "content": "Autoriser",
+         "fontFamily": "$murmur-font-body",
+         "fontSize": 12,
+         "fontWeight": "600"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}  
+VARS {"variables":{"murmur-ink":{"type":"color","value":"#03201D"},"murmur-neon":{"type":"color","value":"#6BFF86"},"murmur-neon-hover":{"type":"color","value":"#96FFA8"},"murmur-deep":{"type":"color","value":"#0D4536"},"murmur-mid":{"type":"color","value":"#196335"},"murmur-mist":{"type":"color","value":"#F1F5F2"},"murmur-font-display":{"type":"string","value":"Faculty Glyphic"},"murmur-font-body":{"type":"string","value":"DM Sans"},"murmur-font-mono":{"type":"string","value":"IBM Plex Mono"},"murmur-ink-glass":{"type":"color","value":"#03201DF0"},"murmur-neon-line":{"type":"color","value":"#6BFF8638"},"murmur-neon-soft":{"type":"color","value":"#6BFF861A"},"murmur-white-hairline":{"type":"color","value":"#FFFFFF14"},"murmur-duration-fast":{"type":"number","value":250},"murmur-duration-quick":{"type":"number","value":150}}}  
+REF jsfgY lz508  
+REF aYwFi lz508  
+REF utmJ7 lz508  
+REF R4Tw3 lz508  
+Exported /Users/chloe/murmur-listening-export/Y661m.png  
+Exported /Users/chloe/murmur-listening-export/pQibR.png  
+Exported /Users/chloe/murmur-listening-export/jx3NA.png  
+Exported /Users/chloe/murmur-listening-export/iW0RR.png
+

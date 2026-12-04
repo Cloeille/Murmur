@@ -122,7 +122,7 @@ pub(super) fn calculate_overlay_position(
         OverlayPosition::Bottom => {
             let wa = monitor.work_area();
             let bottom = (wa.position.y as f64 + wa.size.height as f64) / scale;
-            bottom - height - (OVERLAY_BOTTOM_OFFSET - CARD_MARGIN)
+            bottom - height - (OVERLAY_BOTTOM_OFFSET - CARD_MARGIN) + bottom_overhang(width, height)
         }
     };
 
@@ -147,12 +147,17 @@ pub(super) fn place_overlay(
     let Some(monitor) = crate::window_placement::monitor_under_cursor(app_handle) else {
         return;
     };
+    let position = settings::get_settings(app_handle).overlay_position;
+    let overhang = match position {
+        OverlayPosition::Bottom => bottom_overhang(width, height),
+        OverlayPosition::Top => 0.0,
+    };
     let bounds = crate::window_placement::overlay_bounds(
         monitor.work_area(),
         monitor.scale_factor(),
         (width, height),
-        OVERLAY_BOTTOM_OFFSET - CARD_MARGIN + extra_gap,
-        settings::get_settings(app_handle).overlay_position,
+        OVERLAY_BOTTOM_OFFSET - CARD_MARGIN + extra_gap - overhang,
+        position,
     );
     let hwnd = match window.hwnd() {
         Ok(hwnd) => hwnd,

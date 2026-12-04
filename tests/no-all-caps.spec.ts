@@ -76,6 +76,7 @@ const PROPER_PHRASES = [
   "Meetings",
   "History",
   "Minimal",
+  "Wide", // "Murmur Wide", the overlay style
   "GitHub",
   "Star", // the button on the GitHub project page
   "OpenAI",

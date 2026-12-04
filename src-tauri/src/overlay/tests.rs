@@ -340,7 +340,11 @@ fn the_dictation_window_is_wide_only_when_the_words_show_in_it() {
         orb
     );
     use crate::engine::Engine::{Cloud, Local};
-    let (off, minimal) = (OverlayStyle::None, OverlayStyle::Minimal);
+    let (off, minimal, wide) = (
+        OverlayStyle::None,
+        OverlayStyle::Minimal,
+        OverlayStyle::Wide,
+    );
     // (the setting, the overlay style, the engine chosen, whether the
     // words show, the window)
     let rows = [
@@ -352,6 +356,11 @@ fn the_dictation_window_is_wide_only_when_the_words_show_in_it() {
         (true, off, Local, false, orb),
         (true, minimal, Local, false, orb),
         (true, minimal, Cloud, true, (472.0, 66.0)),
+        // Murmur Wide has a window of its own and never shows words.
+        (false, wide, Cloud, false, (443.0, 144.0)),
+        (false, wide, Local, false, (443.0, 144.0)),
+        (true, wide, Cloud, false, (443.0, 144.0)),
+        (true, wide, Local, false, (443.0, 144.0)),
     ];
     for (live_text, style, engine, words, window) in rows {
         let settings = settings_with(live_text, style, engine);
@@ -380,4 +389,22 @@ fn the_text_of_a_dictation_reaches_its_own_overlay_and_no_other() {
     assert!(!reaches(opened, recording, true));
     recording = recording_shown("transcribing", DictationEpoch(7), recording);
     assert!(!reaches(opened, recording, true));
+}
+
+#[test]
+fn the_wide_window_leaves_room_for_the_pill_shadow_and_keeps_its_edge_distance() {
+    // The 395 wide Mic blocked pill (the 381 wide recording pill sits in its
+    // middle), 72 high: 24 left and right, 16 above, 56 below.
+    assert_eq!((WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT), (443.0, 144.0));
+    // Only that window reaches past the bottom edge, by the extra 40 of
+    // its bottom margin, so the pill is 16 from the edge like the others.
+    assert_eq!(
+        bottom_overhang(WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT),
+        WIDE_MARGIN_BOTTOM - CARD_MARGIN
+    );
+    assert_eq!(bottom_overhang(ORB_OVERLAY_SIZE, ORB_OVERLAY_SIZE), 0.0);
+    assert_eq!(
+        bottom_overhang(LIVE_TEXT_OVERLAY_WIDTH, ORB_OVERLAY_SIZE),
+        0.0
+    );
 }

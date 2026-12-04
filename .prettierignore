@@ -21,3 +21,6 @@ src-tauri/src/meetings/soak-report.md
 .DS_Store
 *.log
 .github/CODEOWNERS
+
+# Imported design exports, kept as exported
+docs/design/
