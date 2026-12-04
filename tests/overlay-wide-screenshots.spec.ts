@@ -8,10 +8,11 @@ const outputDir = process.env.MURMUR_SCREENSHOT_DIR;
 const BOARD = process.env.MURMUR_BOARD ?? "rgb(236 238 237)";
 
 // The design frame's own uniforms: u_level .7, u_low .8, u_mid .6, u_high
-// .35. The page takes level from buckets 1-4, low from 0-4, mid from 5-10
-// and high from 11-15 of the 16 `mic-level` buckets.
+// .35. The page takes level from buckets 1-4, low from 0-4, mid from 5-10 and
+// high from 11-15 of the 16 `mic-level` buckets; bucket 0 is 1.2 so that the
+// mean of buckets 0-4 is exactly .8.
 const SPEAKING = [
-  1,
+  1.2,
   ...Array(4).fill(0.7),
   ...Array(6).fill(0.6),
   ...Array(5).fill(0.35),
@@ -20,13 +21,13 @@ const SILENCE = Array(16).fill(0);
 
 // The shader time (`u_time`, seconds since the pill opened) each design
 // render was taken at, found by fitting the shader's maths to its bar heights.
-// Speaking is any moment; the idle bars of Silence swing with sin(2.4 T) and
-// the sweep of Transcribing starts at fract(0.55 T) = 0, so they are whole
+// Speaking is any moment; the idle bars of Silence swing with sin(2.4 T) and the orb breathes with sin(2 T), both zero at T = 5 pi, and the
+// sweep of Transcribing starts at fract(0.55 T) = 0, so they are whole
 // periods (2.618 s and 1.818 s) apart from zero. All are at least 8 s: the
 // timer starts eight seconds before the end, and time does not run backwards.
 const AT = {
-  speaking: 3.4,
-  silence: 10.472,
+  speaking: 14.2,
+  silence: 15.708,
   transcribing: 9.091,
   reduced: 9,
 };

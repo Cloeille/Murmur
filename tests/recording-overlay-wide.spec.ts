@@ -331,3 +331,40 @@ test("the other styles keep their own pill", async ({ page }) => {
   await expect(page.locator(".ov-orb")).toBeVisible();
   await expect(page.locator(".wide-pill")).toHaveCount(0);
 });
+
+test("mic blocked: the orb sits in the pill's left padding, clear of the text", async ({
+  page,
+}) => {
+  await open(page);
+  await start(page);
+  await dispatch(page, "show-overlay-mic-blocked");
+  await expect(page.locator(".wide-pill.blocked")).toBeVisible();
+  // Past the first shake burst, which moves the orb by up to 6px.
+  await page.waitForTimeout(700);
+  const boxes = await page.evaluate(() => {
+    const box = (selector: string) => {
+      const { x, y, width, height } = document
+        .querySelector(selector)!
+        .getBoundingClientRect();
+      return { x, y, width, height, right: x + width, bottom: y + height };
+    };
+    return {
+      pill: box(".wide-pill"),
+      orb: box(".wide-orb"),
+      title: box(".wide-title"),
+      hint: box(".wide-hint"),
+      allow: box(".wide-allow"),
+    };
+  });
+  const { pill, orb, title, hint, allow } = boxes;
+  expect(pill.width).toBe(395);
+  expect(Math.abs(orb.x - (pill.x + 10))).toBeLessThanOrEqual(1);
+  expect(orb.y).toBeGreaterThanOrEqual(pill.y);
+  expect(orb.bottom).toBeLessThanOrEqual(pill.bottom);
+  for (const text of [title, hint]) {
+    expect(text.x).toBeGreaterThanOrEqual(orb.right);
+  }
+  expect(allow.right).toBeLessThanOrEqual(pill.right);
+  // Left of the orb there is only the pill's padding.
+  expect(orb.x - pill.x).toBeLessThanOrEqual(11);
+});

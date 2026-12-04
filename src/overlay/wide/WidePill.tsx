@@ -121,8 +121,8 @@ export const WidePill: React.FC<Props> = ({
     if (!blocked || !orb || !ring || reducedMotion) return;
     const origin = performance.now();
     let handle = 0;
-    const tick = (now: number) => {
-      const seconds = (now - origin) / 1000;
+    const tick = () => {
+      const seconds = Math.max(0, (performance.now() - origin) / 1000);
       const { dx, angle, ring: progress } = wake(seconds, 1);
       orb.style.transform = `translateX(${dx.toFixed(2)}px) rotate(${angle.toFixed(3)}rad)`;
       ring.style.opacity =
