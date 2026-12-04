@@ -65,8 +65,10 @@ test("speaking: the pill fits its window and the spectrum follows the voice", as
   const box = await page.locator(".wide-pill").boundingBox();
   expect(box!.width).toBe(381);
   expect(box!.height).toBe(72);
-  expect(box).toMatchObject({ x: 24, y: 16 });
-  expect(box!.x + box!.width).toBe(WIDE_WINDOW.width - 24);
+  // Centred in the window, which is as wide as the 395 Mic blocked pill
+  // plus 24 on each side.
+  expect(box).toMatchObject({ x: 31, y: 16 });
+  expect(box!.x + box!.width).toBe(WIDE_WINDOW.width - 31);
   expect(box!.y + box!.height).toBe(WIDE_WINDOW.height - 56);
   await expect(page.locator(".wide-spectrum")).toHaveJSProperty(
     "width",

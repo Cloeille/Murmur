@@ -73,12 +73,15 @@ const ORB_OVERLAY_SIZE: f64 = 34.0 + 2.0 * CARD_MARGIN;
 // design (orb, 30-bar spectrum, timer). Its size never changes either, and it
 // never shows the words: the spectrum takes their place.
 // The window leaves room for the design's drop shadow (0 14px 20px) and the
-// orb's glow, so neither is cut: 24 left and right, 16 above, 56 below.
+// orb's glow, so neither is cut: 24 beyond the widest pill on each side, 16
+// above, 56 below.
 // The shadow falls downward, so the pill sits 56 above the window's bottom.
 const WIDE_MARGIN_SIDE: f64 = 24.0;
 const WIDE_MARGIN_TOP: f64 = CARD_MARGIN;
 const WIDE_MARGIN_BOTTOM: f64 = 56.0;
-const WIDE_OVERLAY_WIDTH: f64 = 381.0 + 2.0 * WIDE_MARGIN_SIDE;
+// The window is as wide as the widest state, Mic blocked (395); the 381 wide
+// recording pill sits in its middle.
+const WIDE_OVERLAY_WIDTH: f64 = 395.0 + 2.0 * WIDE_MARGIN_SIDE;
 const WIDE_OVERLAY_HEIGHT: f64 = 72.0 + WIDE_MARGIN_TOP + WIDE_MARGIN_BOTTOM;
 /// How far a Murmur Wide window reaches past the edge it faces when the
 /// overlay is at the bottom, so that its pill keeps the distance the other

@@ -9,9 +9,10 @@ export const ORB_WINDOW = { width: 66, height: 66 };
 export const LIVE_TEXT_WINDOW = { width: 472, height: 66 };
 export const MEETING_WINDOW = { width: 140, height: 66 };
 /** The Murmur Wide dictation window: the 381 x 72 pill with room for its
- * shadow, 24 left and right, 16 above and 56 below (WIDE_OVERLAY_* in
+ * shadow, the 395 wide Mic blocked pill plus 24 left and right, 16 above and
+ * 56 below (WIDE_OVERLAY_* in
  * overlay.rs). */
-export const WIDE_WINDOW = { width: 429, height: 144 };
+export const WIDE_WINDOW = { width: 443, height: 144 };
 export const ERROR_WINDOW = { width: 336, height: 116 };
 
 /** Opens the overlay page, or the call prompt's with `fixture`, with
@@ -29,6 +30,7 @@ export async function openOverlay(
     meetingNotice = null,
     holdPageEpoch = false,
     overlayStyle,
+    appLanguage,
   }: {
     holdSettings?: boolean;
     copyError?: string;
@@ -40,6 +42,8 @@ export async function openOverlay(
     holdPageEpoch?: boolean;
     /** The `overlay_style` that `get_app_settings` answers. */
     overlayStyle?: string;
+    /** The `app_language` that `get_app_settings` answers (default "en"). */
+    appLanguage?: string;
   } = {},
 ) {
   const options = {
@@ -50,6 +54,7 @@ export async function openOverlay(
     meetingNotice,
     holdPageEpoch,
     overlayStyle,
+    appLanguage,
   };
   await page.addInitScript((configuration) => {
     const {
@@ -60,6 +65,7 @@ export async function openOverlay(
       meetingNotice,
       holdPageEpoch,
       overlayStyle,
+      appLanguage,
     } = configuration;
     // What Tauri's OS plugin injects; the Wide pill's i18n reads it.
     Object.assign(window, {
@@ -149,7 +155,7 @@ export async function openOverlay(
         }
         if (command === "get_app_settings") {
           const answer = overlayStyle
-            ? { overlay_style: overlayStyle, app_language: "en" }
+            ? { overlay_style: overlayStyle, app_language: appLanguage ?? "en" }
             : {};
           if (!hold) return Promise.resolve(answer);
           return new Promise((resolve) => pendingSettings.push(resolve));

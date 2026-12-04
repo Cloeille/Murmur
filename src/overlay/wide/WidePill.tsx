@@ -48,6 +48,7 @@ export const WidePill: React.FC<Props> = ({
   const [seconds, setSeconds] = useState(0);
   const [orbFallback, setOrbFallback] = useState(false);
   const startedAt = useRef<number | null>(null);
+  const origin = useRef<number | null>(null);
   const blocked = phase === "blocked";
   const transcribing = phase === "transcribing";
   const running = !leaving && !blocked;
@@ -76,16 +77,20 @@ export const WidePill: React.FC<Props> = ({
     setOrbFallback(surfaces.orbFallback);
     const signals = new WideSignals();
     const motion = reducedMotion ? 0 : 1;
+    // `u_time` counts from the pill's opening and goes on across the switch
+    // to Transcribing, as one clock.
+    origin.current ??= performance.now();
+    const start = origin.current;
     let last = performance.now();
-    const origin = last;
     let state = "";
     let handle = 0;
-    const tick = (now: number) => {
+    const tick = () => {
+      const now = performance.now();
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const next = signals.step(bandsFrom(levelsRef.current), transcribing, dt);
       const uniforms: Uniforms = {
-        time: (now - origin) / 1000,
+        time: (now - start) / 1000,
         motion,
         ...next,
       };

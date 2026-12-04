@@ -357,10 +357,10 @@ fn the_dictation_window_is_wide_only_when_the_words_show_in_it() {
         (true, minimal, Local, false, orb),
         (true, minimal, Cloud, true, (472.0, 66.0)),
         // Murmur Wide has a window of its own and never shows words.
-        (false, wide, Cloud, false, (429.0, 144.0)),
-        (false, wide, Local, false, (429.0, 144.0)),
-        (true, wide, Cloud, false, (429.0, 144.0)),
-        (true, wide, Local, false, (429.0, 144.0)),
+        (false, wide, Cloud, false, (443.0, 144.0)),
+        (false, wide, Local, false, (443.0, 144.0)),
+        (true, wide, Cloud, false, (443.0, 144.0)),
+        (true, wide, Local, false, (443.0, 144.0)),
     ];
     for (live_text, style, engine, words, window) in rows {
         let settings = settings_with(live_text, style, engine);
@@ -393,8 +393,9 @@ fn the_text_of_a_dictation_reaches_its_own_overlay_and_no_other() {
 
 #[test]
 fn the_wide_window_leaves_room_for_the_pill_shadow_and_keeps_its_edge_distance() {
-    // 381 x 72 pill: 24 left and right, 16 above, 56 below.
-    assert_eq!((WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT), (429.0, 144.0));
+    // The 395 wide Mic blocked pill (the 381 wide recording pill sits in its
+    // middle), 72 high: 24 left and right, 16 above, 56 below.
+    assert_eq!((WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT), (443.0, 144.0));
     // Only that window reaches past the bottom edge, by the extra 40 of
     // its bottom margin, so the pill is 16 from the edge like the others.
     assert_eq!(

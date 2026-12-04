@@ -1,7 +1,8 @@
 /* Murmur Wide: frame "2. Encre v2" of the Murmur Listening design. Tokens
    are the design's variables. The pill is 381 x 72 in a window with room for
    its drop shadow (0 14px 20px) and the orb's glow: 24 px left and right,
-   16 above, 56 below (WIDE_MARGIN_* in overlay.rs). */
+   16 above, 56 below; 443 wide for the 395 wide Mic blocked pill
+   (WIDE_* in overlay.rs). */
 .ov-stage.wide-stage {
   --murmur-ink: #03201d;
   --murmur-ink-glass: #03201df0;
@@ -31,9 +32,14 @@
   padding: 10px 22px 10px 10px;
   border-radius: 999px;
   background-color: var(--murmur-ink-glass);
-  box-shadow: inset 0 1px 0 var(--murmur-white-hairline);
-  outline: 1px solid var(--murmur-neon-line);
-  outline-offset: -0.5px;
+  /* The design's `outline: 1px solid neon-line; outline-offset: -0.5px`: a
+     1px stroke centred on the edge, half outside and half inside. Chrome
+     snaps a half-pixel outline inside the box, so it is two half-pixel
+     rings, which land on one device pixel each at 2x. */
+  box-shadow:
+    inset 0 1px 0 var(--murmur-white-hairline),
+    inset 0 0 0 0.5px var(--murmur-neon-line),
+    0 0 0 0.5px var(--murmur-neon-line);
   filter: drop-shadow(0 14px 20px #00000080);
   backdrop-filter: blur(12px);
   animation: wide-in var(--murmur-duration-fast) var(--murmur-ease) both;
@@ -64,7 +70,7 @@
   width: 52px;
   height: 52px;
   border-radius: 999px;
-  box-shadow: 0 0 22px #6bff8666;
+  box-shadow: 0 0 24px #6bff8666;
   color: var(--murmur-ink);
 }
 .wide-orb-canvas {
@@ -105,7 +111,8 @@
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  line-height: normal;
+  line-height: 16px;
+  height: 24px;
   white-space: nowrap;
   min-width: 45px;
   box-sizing: border-box;
@@ -116,7 +123,7 @@
    carries the state with the icon. */
 .wide-orb.blocked {
   background-color: var(--murmur-mist);
-  box-shadow: 0 0 22px #f1f5f240;
+  box-shadow: 0 0 24px #f1f5f240;
   outline: 1px solid #03201d1f;
   outline-offset: -0.5px;
 }
@@ -128,8 +135,14 @@
   opacity: 0;
   pointer-events: none;
 }
+/* Mic blocked is 395 wide in the design (its message is 200 wide) and the
+   button sits at the right end. */
+.wide-pill.blocked {
+  width: 395px;
+}
 .wide-message {
-  flex: 1;
+  flex: none;
+  width: 200px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -149,7 +162,8 @@
 }
 .wide-allow {
   flex: none;
-  padding: 5px 12px;
+  margin-left: auto;
+  padding: 5px 14px;
   border: 0;
   border-radius: 999px;
   background-color: var(--murmur-neon);
