@@ -99,7 +99,7 @@ pub enum OverlayPosition {
 pub enum OverlayStyle {
     None,
     Minimal,
-    /// "Murmur Wide": the Encre v2 listening pill, a spectrum beside the orb.
+    // "Murmur Wide": the Encre v2 listening pill, a spectrum beside the orb.
     Wide,
 }
 
