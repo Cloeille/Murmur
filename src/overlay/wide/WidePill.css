@@ -1,7 +1,8 @@
 /* Murmur Wide: frame "2. Encre v2" of the Murmur Listening design. Tokens
-   are the design's variables. The pill is 381 x 72; its window is that plus
-   16 px on every side (WIDE_OVERLAY_* in overlay.rs). */
-.wide-stage {
+   are the design's variables. The pill is 381 x 72 in a window with room for
+   its drop shadow (0 14px 20px) and the orb's glow: 24 px left and right,
+   16 above, 56 below (WIDE_MARGIN_* in overlay.rs). */
+.ov-stage.wide-stage {
   --murmur-ink: #03201d;
   --murmur-ink-glass: #03201df0;
   --murmur-neon: #6bff86;
@@ -16,6 +17,7 @@
   --murmur-duration-quick: 150ms;
   --murmur-ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--murmur-font-body);
+  padding: 16px 24px 56px;
 }
 
 .wide-pill {
@@ -32,9 +34,7 @@
   box-shadow: inset 0 1px 0 var(--murmur-white-hairline);
   outline: 1px solid var(--murmur-neon-line);
   outline-offset: -0.5px;
-  /* The design drops 0 14px 20px; that reaches 34 px below the pill and the
-     window has 16, so the same shadow is drawn tighter to fit. */
-  filter: drop-shadow(0 4px 8px #00000080);
+  filter: drop-shadow(0 14px 20px #00000080);
   backdrop-filter: blur(12px);
   animation: wide-in var(--murmur-duration-fast) var(--murmur-ease) both;
 }
@@ -45,7 +45,7 @@
   from {
     opacity: 0;
     transform: translateY(-8px) scale(0.97);
-    filter: drop-shadow(0 4px 8px #00000080) blur(2px);
+    filter: drop-shadow(0 14px 20px #00000080) blur(2px);
   }
 }
 @keyframes wide-out {

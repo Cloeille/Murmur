@@ -3,8 +3,9 @@ import { dispatch, openOverlay, WIDE_WINDOW } from "./overlayHarness";
 
 const outputDir = process.env.MURMUR_SCREENSHOT_DIR;
 
-// The window is transparent; a light grey stands in for the design board.
-const BOARD = "rgb(236 238 237)";
+// The window is transparent; a light grey shows the shadow. MURMUR_BOARD=black
+// gives the design board's own black, for side-by-side boards.
+const BOARD = process.env.MURMUR_BOARD ?? "rgb(236 238 237)";
 
 // Bands of the design's default frame: level .7, low .8, mid .6, high .35.
 const SPEAKING = [
@@ -28,6 +29,12 @@ test.describe("Murmur Wide screenshots", () => {
     await dispatch(page, "show-overlay", "recording");
     await dispatch(page, "recording-ready");
     await expect(page.locator(".wide-pill")).toBeVisible();
+    // Every recording state reads 0:07, as in the design: the clock jumps
+    // seven seconds ahead and stands still.
+    await page.evaluate(() => {
+      const frozen = Date.now() + 7000;
+      Date.now = () => frozen;
+    });
     await page.waitForTimeout(400);
   };
 
@@ -64,7 +71,7 @@ test.describe("Murmur Wide screenshots", () => {
   test("transcribing", async ({ page }) => {
     await open(page);
     await feed(page, SPEAKING);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(400);
     await dispatch(page, "show-overlay", "transcribing");
     await page.waitForTimeout(700);
     await shot(page, "transcribing");

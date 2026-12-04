@@ -65,9 +65,9 @@ test("speaking: the pill fits its window and the spectrum follows the voice", as
   const box = await page.locator(".wide-pill").boundingBox();
   expect(box!.width).toBe(381);
   expect(box!.height).toBe(72);
-  expect(box!.x).toBeGreaterThanOrEqual(16);
-  expect(box!.x + box!.width).toBeLessThanOrEqual(WIDE_WINDOW.width - 16);
-  expect(box!.y + box!.height).toBeLessThanOrEqual(WIDE_WINDOW.height);
+  expect(box).toMatchObject({ x: 24, y: 16 });
+  expect(box!.x + box!.width).toBe(WIDE_WINDOW.width - 24);
+  expect(box!.y + box!.height).toBe(WIDE_WINDOW.height - 56);
   await expect(page.locator(".wide-spectrum")).toHaveJSProperty(
     "width",
     220 * ((await page.evaluate(() => devicePixelRatio)) || 1),
@@ -75,6 +75,58 @@ test("speaking: the pill fits its window and the spectrum follows the voice", as
   await expect.poll(() => litHeight(page)).toBeGreaterThan(20);
   await expect(page.locator(".ov-orb")).toHaveCount(0);
   await expect(page.locator(".ov-live-text")).toHaveCount(0);
+});
+
+test("the pill's shadow and glow are not clipped by the window", async ({
+  page,
+}) => {
+  await open(page);
+  await start(page);
+  await dispatch(page, "mic-level", LOUD);
+  await page.waitForTimeout(500);
+  // A transparent window over a transparent page: the edge rows and
+  // columns must be (almost) fully transparent, so the shadow dies out
+  // inside the window instead of ending in a seam.
+  await page.addStyleTag({
+    content: "html, body { background: transparent !important; }",
+  });
+  const png = await page.screenshot({ omitBackground: true });
+  const edges = await page.evaluate(async (data) => {
+    const image = await createImageBitmap(
+      new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))]),
+    );
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    const { data: px } = context.getImageData(
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+    );
+    const alpha = (x: number, y: number) => px[(y * canvas.width + x) * 4 + 3];
+    let max = { bottom: 0, top: 0, left: 0, right: 0 };
+    for (let x = 0; x < canvas.width; x++) {
+      max.top = Math.max(max.top, alpha(x, 0));
+      max.bottom = Math.max(max.bottom, alpha(x, canvas.height - 1));
+    }
+    for (let y = 0; y < canvas.height; y++) {
+      max.left = Math.max(max.left, alpha(0, y));
+      max.right = Math.max(max.right, alpha(canvas.width - 1, y));
+    }
+    // And the shadow really is drawn below the pill.
+    const below = alpha(Math.floor(canvas.width / 2), canvas.height - 56 + 12);
+    return { ...max, below };
+  }, png.toString("base64"));
+  // The tails of the blurs are under 4 % (10 / 255) at the very edge:
+  // no seam, only the last whisper of the gaussian.
+  expect(edges.bottom).toBeLessThanOrEqual(10);
+  expect(edges.top).toBeLessThanOrEqual(10);
+  expect(edges.left).toBeLessThanOrEqual(10);
+  expect(edges.right).toBeLessThanOrEqual(10);
+  expect(edges.below).toBeGreaterThan(10);
 });
 
 test("the timer reads m:ss in a monospace face", async ({ page }) => {

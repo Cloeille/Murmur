@@ -8,8 +8,10 @@ export const ORB_WINDOW = { width: 66, height: 66 };
 /** The dictation window while the overlay shows the words. */
 export const LIVE_TEXT_WINDOW = { width: 472, height: 66 };
 export const MEETING_WINDOW = { width: 140, height: 66 };
-/** The Murmur Wide dictation window: the 381 x 72 pill plus CARD_MARGIN. */
-export const WIDE_WINDOW = { width: 413, height: 104 };
+/** The Murmur Wide dictation window: the 381 x 72 pill with room for its
+ * shadow, 24 left and right, 16 above and 56 below (WIDE_OVERLAY_* in
+ * overlay.rs). */
+export const WIDE_WINDOW = { width: 429, height: 144 };
 export const ERROR_WINDOW = { width: 336, height: 116 };
 
 /** Opens the overlay page, or the call prompt's with `fixture`, with

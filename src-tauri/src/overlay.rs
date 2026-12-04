@@ -72,8 +72,24 @@ const ORB_OVERLAY_SIZE: f64 = 34.0 + 2.0 * CARD_MARGIN;
 // Dictation in the Murmur Wide style: the 381 x 72 pill of the Encre v2
 // design (orb, 30-bar spectrum, timer). Its size never changes either, and it
 // never shows the words: the spectrum takes their place.
-const WIDE_OVERLAY_WIDTH: f64 = 381.0 + 2.0 * CARD_MARGIN;
-const WIDE_OVERLAY_HEIGHT: f64 = 72.0 + 2.0 * CARD_MARGIN;
+// The window leaves room for the design's drop shadow (0 14px 20px) and the
+// orb's glow, so neither is cut: 24 left and right, 16 above, 56 below.
+// The shadow falls downward, so the pill sits 56 above the window's bottom.
+const WIDE_MARGIN_SIDE: f64 = 24.0;
+const WIDE_MARGIN_TOP: f64 = CARD_MARGIN;
+const WIDE_MARGIN_BOTTOM: f64 = 56.0;
+const WIDE_OVERLAY_WIDTH: f64 = 381.0 + 2.0 * WIDE_MARGIN_SIDE;
+const WIDE_OVERLAY_HEIGHT: f64 = 72.0 + WIDE_MARGIN_TOP + WIDE_MARGIN_BOTTOM;
+/// How far a Murmur Wide window reaches past the edge it faces when the
+/// overlay is at the bottom, so that its pill keeps the distance the other
+/// styles have: its bottom margin is deeper than `CARD_MARGIN`.
+fn bottom_overhang(width: f64, height: f64) -> f64 {
+    if (width, height) == (WIDE_OVERLAY_WIDTH, WIDE_OVERLAY_HEIGHT) {
+        WIDE_MARGIN_BOTTOM - CARD_MARGIN
+    } else {
+        0.0
+    }
+}
 // Dictation that shows its words (`dictation_live_text`): the orb, then one
 // line of text, in a capsule at most 440 wide. The window is this wide for
 // both states of the dictation, so it never resizes while the user speaks.
